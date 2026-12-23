@@ -1,0 +1,12 @@
+{"rules":{
+  ".read":"root.child('admins').child(auth.uid).exists()",
+  ".write":"root.child('admins').child(auth.uid).exists()",
+  "settings":{".read":true},"payments":{".read":true},"packages":{".read":true},"featured":{".read":true},"creators":{".read":true},"stats":{".read":true},"links":{".read":true},
+  "latest":{".read":true,"$k":{".write":"!data.exists() && newData.child('status').val() === 'Pending'"}},
+  "orders":{".indexOn":["trx"],"$id":{".write":"!data.exists() && newData.child('status').val() === 'Pending'","status":{".read":true},"updatedAt":{".read":true}}},
+  "users":{"$u":{"blocked":{".read":true},"name":{".write":true},"email":{".write":true},"phone":{".write":true},"provider":{".write":true},"avatar":{".write":true},"joined":{".write":true},"lastSeen":{".write":true}}},
+  "autopay":{
+    "licenses":{"$k":{".read":"auth != null"}},
+    "payments":{".indexOn":["time"],"$t":{"used":{".validate":"!data.exists() || data.val() === newData.val()"}}}
+  }
+}}
